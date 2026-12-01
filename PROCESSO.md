@@ -89,7 +89,7 @@ Un test di installazione ha mostrato che lo zip scaricato da GitHub (Code > Down
 - Istruzioni Gatekeeper aggiornate in `LEGGIMI.md`, nel README e nel commento dell'installer Mac: Privacy e sicurezza > Apri comunque, oppure `bash installa-mac.command` dal Terminale.
 - Il README indica la pagina Releases come punto di download del pacchetto.
 - Creata la GitHub Release `v1.7.1` con lo zip del pacchetto allegato. La versione del plugin resta 1.7.1: è cambiata solo la distribuzione, con una riga di changelog nella voce 1.7.1.
-- Verifiche: test di struttura e costruzione del pacchetto passano; l'installer Mac termina con successo da entrambe le struttura (repo e pacchetto) con HOME di prova. Non verificati: installer Windows (PowerShell non disponibile sul computer di sviluppo) e sblocco Gatekeeper con un download reale da browser.
+- Verifiche: test di struttura e costruzione del pacchetto passano; l'installer Mac termina con successo da entrambe le strutture (repo e pacchetto) con HOME di prova. Non verificati: installer Windows (PowerShell non disponibile sul computer di sviluppo) e sblocco Gatekeeper con un download reale da browser.
 
 ## Stato corrente (1 dicembre 2026)
 
