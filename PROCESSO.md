@@ -81,9 +81,19 @@ La revisione del progetto ha evidenziato tre disallineamenti: la privacy descriv
 - Aggiornati test e versione a 1.7.1; i test di struttura non vengono presentati come validazione del comportamento del modello.
 - Separato il racconto storico della costruzione dalla documentazione dello stato corrente.
 
-## Stato corrente (24 novembre 2026)
+### Fase 9. Installazione dallo zip e release (1 dicembre 2026)
 
-Plugin 1.7.1, nove skill e 41 file di metodo. Claude Code è l'ambiente di destinazione; Cowork non è verificato. Le integrazioni opzionali richiedono configurazione esterna. Il pacchetto include un calendario specifico del Percorso AI per Talent, mentre il plugin e il metodo sono riutilizzabili senza quel file.
+Un test di installazione ha mostrato che lo zip scaricato da GitHub (Code > Download ZIP) non funzionava: gli installer cercavano `plugin/coach` accanto a sé, ma nello zip del repository il plugin sta una cartella sopra (`pacchetto/` e `plugin/` sono fratelli). Il pacchetto `agente-coach-pacchetto-1.7.1.zip` era corretto ma esisteva solo in locale, perché `*.zip` è escluso da git. Su macOS, inoltre, Gatekeeper blocca i `.command` non firmati e la vecchia istruzione "tasto destro > Apri" non basta più.
+
+- Gli installer Mac e Windows cercano il plugin accanto allo script e, se manca, una cartella sopra. Il `.ps1` mantiene il BOM.
+- Istruzioni Gatekeeper aggiornate in `LEGGIMI.md`, nel README e nel commento dell'installer Mac: Privacy e sicurezza > Apri comunque, oppure `bash installa-mac.command` dal Terminale.
+- Il README indica la pagina Releases come punto di download del pacchetto.
+- Creata la GitHub Release `v1.7.1` con lo zip del pacchetto allegato. La versione del plugin resta 1.7.1: è cambiata solo la distribuzione, con una riga di changelog nella voce 1.7.1.
+- Verifiche: test di struttura e costruzione del pacchetto passano; l'installer Mac termina con successo da entrambe le struttura (repo e pacchetto) con HOME di prova. Non verificati: installer Windows (PowerShell non disponibile sul computer di sviluppo) e sblocco Gatekeeper con un download reale da browser.
+
+## Stato corrente (1 dicembre 2026)
+
+Plugin 1.7.1, nove skill e 41 file di metodo. Pacchetto pubblicato come GitHub Release v1.7.1 (zip allegato). Claude Code è l'ambiente di destinazione; Cowork non è verificato. Le integrazioni opzionali richiedono configurazione esterna. Il pacchetto include un calendario specifico del Percorso AI per Talent, mentre il plugin e il metodo sono riutilizzabili senza quel file.
 
 ## Prossimi passi
 
@@ -114,3 +124,6 @@ Plugin 1.7.1, nove skill e 41 file di metodo. Claude Code è l'ambiente di desti
 | 2026-11-16 | Il coach scrive la requisitazione, non costruisce | Resta valida la regola 1 di "Cosa non fai mai"; la costruzione è una sessione separata del cliente |
 | 2026-11-16 | Markdown fonte unica, Word solo come export | Una sola versione da tenere aggiornata |
 | 2026-11-17 | Il coach chiede all'accordo se arrivare a una requisitazione, altrimenti presenta le altre strade | Il punto d'arrivo è del cliente; il metodo non spinge chi non costruisce a specificare |
+| 2026-12-01 | Pacchetto distribuito come GitHub Release, non committato nel repo | Lo zip è escluso da git; la Release dà un punto di download stabile |
+| 2026-12-01 | Installer tolleranti alla struttura: plugin accanto o una cartella sopra | Lo zip del repository e quello del pacchetto devono funzionare entrambi |
+| 2026-12-01 | Istruzioni Gatekeeper: Privacy e sicurezza > Apri comunque, o `bash` dal Terminale | Il vecchio "tasto destro > Apri" non sblocca più i file non firmati su macOS recenti |
