@@ -17,7 +17,7 @@ Gli hook richiedono Bash. Su Windows serve Git per Windows (di solito si install
 ## Installazione
 
 1. Estrai lo zip in una cartella qualsiasi, per esempio Download. Non lanciare l'installer da dentro lo zip.
-2. Mac: doppio clic su `installa-mac.command`. Se macOS lo blocca: tasto destro sul file > Apri > Apri.
+2. Mac: doppio clic su `installa-mac.command`. Se macOS lo blocca ("non può essere aperto" o "Apple non può verificare"): apri Impostazioni di Sistema > Privacy e sicurezza, scorri in fondo e premi "Apri comunque" accanto al nome del file, poi rilancia. In alternativa, dal Terminale: `bash ` seguito dal file trascinato nella finestra, poi Invio.
    Windows: doppio clic su `installa-windows.cmd`. Se compare l'avviso di Windows: Ulteriori informazioni > Esegui comunque.
 3. L'installer chiede il tuo nome e fa il resto: copia il plugin, crea la cartella "il mio coach" sul Desktop (la tua memoria) e un'icona "Avvia coach".
 

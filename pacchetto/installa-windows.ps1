@@ -15,7 +15,10 @@ Write-Host ''
 Write-Host 'Agente coach: installazione'
 Write-Host '---------------------------'
 
-if (-not (Test-Path (Join-Path $Pkg 'plugin\coach'))) {
+# Il plugin sta accanto allo script (zip del pacchetto) o una cartella sopra (zip del repository GitHub)
+$PluginSrc = Join-Path $Pkg 'plugin'
+if (-not (Test-Path (Join-Path $PluginSrc 'coach'))) { $PluginSrc = Join-Path (Split-Path -Parent $Pkg) 'plugin' }
+if (-not (Test-Path (Join-Path $PluginSrc 'coach'))) {
   Stop-Installer 'Non trovo la cartella plugin\coach accanto a questo script. Estrai tutto lo zip (tasto destro > Estrai tutto) e riprova.'
 }
 if ($Pkg.StartsWith($PluginDest, [StringComparison]::OrdinalIgnoreCase)) {
@@ -54,7 +57,7 @@ if ($Modello) { $ModelArgs = @('--model', $Modello); Write-Host "Modello: $Model
 # 2. Plugin: copiato (o aggiornato) in %USERPROFILE%\.agente-coach\plugin
 if (Test-Path $PluginDest) { Remove-Item -Recurse -Force $PluginDest }
 New-Item -ItemType Directory -Force -Path $PluginDest | Out-Null
-Copy-Item -Recurse -Force (Join-Path $Pkg 'plugin\*') $PluginDest
+Copy-Item -Recurse -Force (Join-Path $PluginSrc '*') $PluginDest
 $Manifest = Get-Content -Raw -Encoding UTF8 (Join-Path $PluginDest 'coach\.claude-plugin\plugin.json') | ConvertFrom-Json
 Write-Host "Plugin $($Manifest.version) copiato in $PluginDest"
 

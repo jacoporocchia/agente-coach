@@ -93,6 +93,10 @@ plugin/coach/istanza-modello/
 
 ## Pacchetto installabile
 
+Per installare il coach senza usare git, scarica lo zip del pacchetto dalla pagina [Releases](https://github.com/jacoporocchia/agente-coach/releases/latest) (`agente-coach-pacchetto-<versione>.zip`), estrailo e segui `LEGGIMI.md`. Gli installer funzionano anche dallo zip del repository (Code > Download ZIP), lanciandoli dalla cartella `pacchetto/`.
+
+Sul Mac, se macOS blocca `installa-mac.command`, vai in Impostazioni di Sistema > Privacy e sicurezza > Apri comunque, oppure lancialo dal Terminale con `bash installa-mac.command`.
+
 La cartella `pacchetto/` contiene gli installer per macOS e Windows:
 
 ```text

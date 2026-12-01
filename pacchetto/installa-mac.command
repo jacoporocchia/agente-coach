@@ -1,6 +1,7 @@
 #!/bin/bash
 # Installer dell'agente coach per Mac (fase di test, senza marketplace).
-# Doppio clic. Se macOS lo blocca: tasto destro sul file > Apri > Apri.
+# Doppio clic. Se macOS lo blocca: Impostazioni di Sistema > Privacy e sicurezza > Apri comunque,
+# oppure dal Terminale: bash installa-mac.command
 # Si può rilanciare per aggiornare: sostituisce il plugin, non tocca la memoria.
 
 set -e
@@ -13,7 +14,12 @@ echo ""
 echo "Agente coach: installazione"
 echo "---------------------------"
 
-if [ ! -d "$PKG/plugin/coach" ]; then
+# Il plugin sta accanto allo script (zip del pacchetto) o una cartella sopra (zip del repository GitHub)
+if [ -d "$PKG/plugin/coach" ]; then
+  PLUGIN_SRC="$PKG/plugin"
+elif [ -d "$PKG/../plugin/coach" ]; then
+  PLUGIN_SRC="$(cd "$PKG/../plugin" && pwd)"
+else
   echo "Non trovo la cartella plugin/coach accanto a questo script. Scompatta tutto lo zip e riprova."
   read -r -p "Premi Invio per chiudere." _; exit 1
 fi
@@ -43,7 +49,7 @@ MODEL_FLAG=""
 case "$PKG/" in "$PLUGIN_DEST/"*) echo "Scompatta lo zip in un'altra cartella (per esempio Download) e rilancia."; read -r -p "Premi Invio per chiudere." _; exit 1;; esac
 rm -rf "$PLUGIN_DEST"
 mkdir -p "$PLUGIN_DEST"
-cp -R "$PKG/plugin/." "$PLUGIN_DEST/"
+cp -R "$PLUGIN_SRC/." "$PLUGIN_DEST/"
 chmod +x "$PLUGIN_DEST/coach/hooks/session-start.sh"
 VERSIONE=$(grep -o '"version": *"[^"]*"' "$PLUGIN_DEST/coach/.claude-plugin/plugin.json" | head -1 | grep -o '[0-9][0-9.]*')
 echo "Plugin $VERSIONE copiato in $PLUGIN_DEST"
