@@ -61,6 +61,32 @@ Copy-Item -Recurse -Force (Join-Path $PluginSrc '*') $PluginDest
 $Manifest = Get-Content -Raw -Encoding UTF8 (Join-Path $PluginDest 'coach\.claude-plugin\plugin.json') | ConvertFrom-Json
 Write-Host "Plugin $($Manifest.version) copiato in $PluginDest"
 
+# 2b. Comando /coach per Claude Code, anche dall'app desktop: alias in %USERPROFILE%\.claude\commands
+$CmdDir  = Join-Path $env:USERPROFILE '.claude\commands'
+$CmdFile = Join-Path $CmdDir 'coach.md'
+New-Item -ItemType Directory -Force -Path $CmdDir | Out-Null
+$PluginCoach = Join-Path $PluginDest 'coach'
+if ((Test-Path $CmdFile) -and -not (Select-String -Path $CmdFile -Pattern 'agente-coach-alias' -Quiet)) {
+  Write-Host 'Esiste già un comando /coach che non è di questo installer: non lo sostituisco.'
+} else {
+  $Alias = @'
+---
+description: Avvia l'agente coach (versione installata in ~/.agente-coach)
+argument-hint: "[intake|checkin|sessione|audit|processo|automazione|requisiti|revisione|lezione|eval|memoria|condividi|aiuto] [testo]"
+---
+<!-- agente-coach-alias: file scritto dall'installer, si riscrive a ogni installazione -->
+
+Questo comando è un alias del comando coach del plugin installato in `__PLUGIN__`.
+
+Leggi il file `__PLUGIN__\commands\coach.md` e segui le sue istruzioni come se fossi stato invocato da lì. Ovunque compaia `${CLAUDE_PLUGIN_ROOT}`, usa il percorso assoluto `__PLUGIN__`.
+
+Argomenti ricevuti da questo comando: $ARGUMENTS
+'@
+  $Alias = $Alias.Replace('__PLUGIN__', $PluginCoach)
+  [IO.File]::WriteAllText($CmdFile, $Alias, $Utf8NoBom)
+  Write-Host "Comando /coach installato in $CmdFile"
+}
+
 # 3. Istanza personale: creata solo se non esiste già
 $CoachJson = Join-Path $Instanza 'coach.json'
 if (Test-Path $CoachJson) {
@@ -75,13 +101,28 @@ if (Test-Path $CoachJson) {
   [IO.File]::WriteAllText($CoachJson, $testo, $Utf8NoBom)
   Write-Host 'Creata la cartella "il mio coach" sul Desktop.'
 }
-# Il percorso formativo: copiato in memoria solo se non c'e' gia' (le correzioni del cliente restano)
+# Il percorso formativo: copiato in memoria se manca; sostituito solo da un calendario con versione piu' recente,
+# salvando quello del cliente in memoria\percorso-precedente.md (le sue correzioni non si perdono)
+function Get-VersioneCalendario($Path) {
+  $m = Select-String -Path $Path -Pattern 'Versione calendario: ([0-9-]+)' | Select-Object -First 1
+  if ($m) { return $m.Matches[0].Groups[1].Value } else { return '' }
+}
 $PercorsoSrc = Join-Path $Pkg 'percorso-ai-talent.md'
 $PercorsoDst = Join-Path $Instanza 'memoria\percorso.md'
-if ((Test-Path $PercorsoSrc) -and -not (Test-Path $PercorsoDst)) {
+if (Test-Path $PercorsoSrc) {
   New-Item -ItemType Directory -Force -Path (Join-Path $Instanza 'memoria') | Out-Null
-  Copy-Item $PercorsoSrc $PercorsoDst
-  Write-Host 'Aggiunto il calendario del percorso in memoria\percorso.md.'
+  if (-not (Test-Path $PercorsoDst)) {
+    Copy-Item $PercorsoSrc $PercorsoDst
+    Write-Host 'Aggiunto il calendario del percorso in memoria\percorso.md.'
+  } else {
+    $CalNuova   = Get-VersioneCalendario $PercorsoSrc
+    $CalAttuale = Get-VersioneCalendario $PercorsoDst
+    if ($CalNuova -and [string]::CompareOrdinal($CalNuova, $CalAttuale) -gt 0) {
+      Copy-Item -Force $PercorsoDst (Join-Path $Instanza 'memoria\percorso-precedente.md')
+      Copy-Item -Force $PercorsoSrc $PercorsoDst
+      Write-Host "Calendario del percorso aggiornato (versione $CalNuova). Quello che avevi e' in memoria\percorso-precedente.md."
+    }
+  }
 }
 
 # 4. Collegamento "Avvia coach" sul Desktop

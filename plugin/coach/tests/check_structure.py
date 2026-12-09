@@ -71,6 +71,19 @@ if (PKG / 'processo-agente-coach.docx').exists():
     _x = _zf.ZipFile(PKG / 'processo-agente-coach.docx').read('word/document.xml').decode('utf-8')
     if 'Nota su questa copia' not in _x or 'Mac di Max' in _x: err('pacchetto/processo-agente-coach.docx non è la versione anonimizzata')
 if (PKG / 'LEGGIMI.md').exists() and f'versione {ver}' not in (PKG / 'LEGGIMI.md').read_text(): err(f'pacchetto/LEGGIMI.md non cita la versione {ver}')
+_readme = ROOT.parent.parent / 'README.md'
+if _readme.exists() and f'**{ver}**' not in _readme.read_text(): err(f'README.md non cita la versione {ver}')
+# 1.7.2: l'istanza modello è completa (il .gitignore le aveva escluse), alias /coach, calendario versionato
+for _f in ['memoria/profilo.md', 'memoria/come-lavoro.md', 'memoria/goal.md', 'memoria/impegni.md', 'memoria/lezioni.md', 'memoria/ipotesi.md', 'memoria/evals.csv', 'memoria/eval-casi.md', 'memoria/sessioni/LEGGIMI.md', 'artefatti/automazioni/LEGGIMI.md', 'artefatti/processi/LEGGIMI.md', 'artefatti/requisiti/LEGGIMI.md', 'artefatti/time-audit/LEGGIMI.md']:
+    if not (ROOT / 'istanza-modello' / _f).exists(): err(f'istanza-modello: manca {_f} (controlla .gitignore)')
+for p in ['installa-mac.command', 'installa-windows.ps1']:
+    if (PKG / p).exists():
+        _t = (PKG / p).read_text(encoding='utf-8-sig')
+        if 'agente-coach-alias' not in _t: err(f'pacchetto/{p}: manca l alias /coach con il marker')
+        if 'Versione calendario' not in _t or 'percorso-precedente.md' not in _t: err(f'pacchetto/{p}: manca l aggiornamento del calendario')
+if not (PKG / 'installa-windows.ps1').read_bytes().startswith(b'\xef\xbb\xbf'): err('pacchetto/installa-windows.ps1 senza BOM UTF-8')
+if (PKG / 'percorso-ai-talent.md').exists() and not re.search(r'^Versione calendario: \d{4}-\d{2}-\d{2}$', (PKG / 'percorso-ai-talent.md').read_text(), re.M): err('percorso-ai-talent.md senza riga Versione calendario: AAAA-MM-GG')
+if (PKG / 'LEGGIMI.md').exists() and '## Disinstallare' not in (PKG / 'LEGGIMI.md').read_text(): err('pacchetto/LEGGIMI.md senza sezione Disinstallare')
 
 # core
 core = (ROOT / 'core/core.md').read_text()

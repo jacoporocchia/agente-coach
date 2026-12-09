@@ -1,6 +1,6 @@
 # Agente coach
 
-**Agente coach 1.7.1** è un plugin per Claude Code che aiuta una persona a:
+**Agente coach 1.7.2** è un plugin per Claude Code che aiuta una persona a:
 
 - chiarire cosa vuole ottenere;
 - capire dove va il proprio tempo;
@@ -32,7 +32,7 @@ Alla fine, se la persona lo vuole, può produrre una **requisitazione Markdown**
 
 ## Stato del progetto
 
-- Versione: **1.7.1**
+- Versione: **1.7.2**
 - Ambiente principale: **Claude Code**
 - Cowork: compatibilità **non verificata**
 - Skill: **9**
@@ -93,7 +93,7 @@ plugin/coach/istanza-modello/
 
 ## Pacchetto installabile
 
-Per installare il coach senza usare git, scarica lo zip del pacchetto dalla pagina [Releases](https://github.com/jacoporocchia/agente-coach/releases/latest) (`agente-coach-pacchetto-<versione>.zip`), estrailo e segui `LEGGIMI.md`. Gli installer funzionano anche dallo zip del repository (Code > Download ZIP), lanciandoli dalla cartella `pacchetto/`.
+Per installare il coach senza usare git, scarica lo zip del pacchetto dalla pagina [Releases](https://github.com/jacoporocchia/agente-coach/releases/latest) (`agente-coach-pacchetto-<versione>.zip`), estrailo e segui `LEGGIMI.md`. È lo zip da dare ai colleghi: contiene solo ciò che serve per installare e usare il coach. Gli installer funzionano anche dallo zip del repository (Code > Download ZIP), lanciandoli dalla cartella `pacchetto/`, ma quello zip contiene anche i materiali di sviluppo.
 
 Sul Mac, se macOS blocca `installa-mac.command`, vai in Impostazioni di Sistema > Privacy e sicurezza > Apri comunque, oppure lancialo dal Terminale con `bash installa-mac.command`.
 
@@ -105,7 +105,7 @@ installa-windows.cmd
 installa-windows.ps1
 ```
 
-Il pacchetto crea sul computer una cartella separata per la memoria, copia il plugin e prepara un lanciatore desktop o da terminale.
+Il pacchetto crea sul computer una cartella separata per la memoria, copia il plugin, aggiunge il comando `/coach` in `~/.claude/commands/` e prepara un lanciatore desktop o da terminale. Come disinstallare è spiegato in `LEGGIMI.md`.
 
 I dettagli per l’utente finale sono in:
 

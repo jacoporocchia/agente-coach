@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.2 · 2026-12-09
+
+Pacchetto completo e installabile anche dall'app desktop di Claude Code. Evidenza: le istanze create dalla 1.7.1 non avevano i file di memoria, e `/coach` funzionava solo con un file creato a mano.
+
+- `.gitignore` escludeva anche `istanza-modello/memoria/` e `istanza-modello/artefatti/`: regole ancorate alla radice e modelli aggiunti al repository. Le istanze nuove ricevono di nuovo profilo, come-lavoro, obiettivi, impegni, lezioni, ipotesi, eval e le cartelle degli artefatti.
+- Modelli allineati alla 1.7.x: `goal.md` usa obiettivi a 12 mesi, risultati a 4-6 settimane e "come misurarlo"; `sessioni/LEGGIMI.md` descrive la scheda con "Intake in corso" e il recap.
+- Installer: scrivono il comando `/coach` in `~/.claude/commands/coach.md` (marker `agente-coach-alias`), senza sovrascrivere un `coach.md` dell'utente.
+- Calendario del percorso con riga di versione: a un nuovo calendario l'installer aggiorna `memoria/percorso.md` e salva il precedente in `percorso-precedente.md`.
+- LEGGIMI: comando `/coach`, aggiornamento del calendario, sezione "Disinstallare".
+- Test: modelli dell'istanza, alias negli installer, versione del calendario, versione in README; lo script di build controlla il contenuto dello zip.
+
 ## 1.7.1 · 2026-11-24
 
 Allineate le dichiarazioni su privacy, requisiti, integrazioni e compatibilità. Evidenza: revisione del progetto rispetto al comportamento effettivamente documentato.

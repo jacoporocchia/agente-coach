@@ -91,9 +91,24 @@ Un test di installazione ha mostrato che lo zip scaricato da GitHub (Code > Down
 - Creata la GitHub Release `v1.7.1` con lo zip del pacchetto allegato. La versione del plugin resta 1.7.1: è cambiata solo la distribuzione, con una riga di changelog nella voce 1.7.1.
 - Verifiche: test di struttura e costruzione del pacchetto passano; l'installer Mac termina con successo da entrambe le strutture (repo e pacchetto) con HOME di prova. Non verificati: installer Windows (PowerShell non disponibile sul computer di sviluppo) e sblocco Gatekeeper con un download reale da browser.
 
-## Stato corrente (1 dicembre 2026)
+### Fase 10. Pacchetto completo per i colleghi (9 dicembre 2026)
 
-Plugin 1.7.1, nove skill e 41 file di metodo. Pacchetto pubblicato come GitHub Release v1.7.1 (zip allegato). Claude Code è l'ambiente di destinazione; Cowork non è verificato. Le integrazioni opzionali richiedono configurazione esterna. Il pacchetto include un calendario specifico del Percorso AI per Talent, mentre il plugin e il metodo sono riutilizzabili senza quel file.
+Obiettivo: un pacchetto da dare ai colleghi per installare il coach sulle loro macchine. Due problemi emersi provando la 1.7.1:
+
+- Le regole `memoria/` e `artefatti/` del `.gitignore`, pensate per l'istanza v0 nella radice, escludevano anche `plugin/coach/istanza-modello/memoria/` e `.../artefatti/`. I modelli non erano mai entrati nel repository, quindi né lo zip del repo né quello della release v1.7.1 li contenevano, e le istanze nuove partivano con il solo `coach.json`.
+- Un comando di plugin caricato con `--plugin-dir` si chiama `/coach:coach`. Il `/coach` breve, anche dall'app desktop, funzionava sul Mac di sviluppo solo grazie a un `~/.claude/commands/coach.md` scritto a mano.
+
+Interventi:
+- Regole del `.gitignore` ancorate alla radice; modelli dell'istanza recuperati dalla copia di lavoro e allineati alla 1.7.x (obiettivi a 12 mesi e risultati a 4-6 settimane, "come misurarlo", scheda con "Intake in corso").
+- Gli installer scrivono l'alias `/coach` in `~/.claude/commands/coach.md` con il marker `agente-coach-alias` e non toccano un `coach.md` senza marker. Dall'app desktop l'hook non parte, quindi il messaggio di benvenuto compare solo da "Avvia coach"; il comando legge da sé core e memoria.
+- Il calendario del percorso resta nel pacchetto e porta una riga `Versione calendario`. Un calendario più recente sostituisce quello dell'istanza, salvato in `percorso-precedente.md`.
+- `LEGGIMI.md` con il comando `/coach`, l'aggiornamento del calendario e una sezione "Disinstallare".
+- Test di struttura e script di build controllano modelli, alias, calendario e contenuto dello zip.
+- Verifiche: test di struttura OK, anche in negativo (togliendo un modello fallisce); build OK; installer Mac in HOME di prova OK per prima installazione, reinstallazione, calendario 1.7.1 senza versione e con una correzione (aggiornato, correzione salvata in `percorso-precedente.md`), `coach.md` dell'utente senza marker (non sovrascritto). Non verificati: installer Windows, `/coach` in una sessione autenticata dell'app desktop, Gatekeeper con download reale.
+
+## Stato corrente (9 dicembre 2026)
+
+Plugin 1.7.2, nove skill e 41 file di metodo. Pacchetto 1.7.2 costruito; la release v1.7.1 su GitHub ha lo zip senza modelli dell'istanza e va sostituita da una release v1.7.2. Claude Code è l'ambiente di destinazione; Cowork non è verificato. Le integrazioni opzionali richiedono configurazione esterna. Il pacchetto include un calendario specifico del Percorso AI per Talent, mentre il plugin e il metodo sono riutilizzabili senza quel file.
 
 ## Prossimi passi
 
@@ -127,3 +142,6 @@ Plugin 1.7.1, nove skill e 41 file di metodo. Pacchetto pubblicato come GitHub R
 | 2026-12-01 | Pacchetto distribuito come GitHub Release, non committato nel repo | Lo zip è escluso da git; la Release dà un punto di download stabile |
 | 2026-12-01 | Installer tolleranti alla struttura: plugin accanto o una cartella sopra | Lo zip del repository e quello del pacchetto devono funzionare entrambi |
 | 2026-12-01 | Istruzioni Gatekeeper: Privacy e sicurezza > Apri comunque, o `bash` dal Terminale | Il vecchio "tasto destro > Apri" non sblocca più i file non firmati su macOS recenti |
+| 2026-12-09 | Lo zip della release è il canale per i colleghi | Contiene solo ciò che serve; lo zip del repository porta anche i materiali di sviluppo |
+| 2026-12-09 | Alias `/coach` in `~/.claude/commands`, non registrazione del plugin a livello utente | Funziona dall'app desktop senza passi in Claude Code; la registrazione si valuta dopo una prova reale |
+| 2026-12-09 | Il calendario del percorso resta nel pacchetto, versionato | Serve ai partecipanti e verrà aggiornato; la versione permette di aggiornarlo senza perdere le correzioni |

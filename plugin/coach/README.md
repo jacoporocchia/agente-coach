@@ -53,7 +53,7 @@ Dopo una modifica al plugin, sempre: aggiorna la versione in `plugin.json`, in `
 
 ## Un nuovo cliente
 
-Gli installer in `pacchetto/` fanno tutto: copiano il plugin in `~/.agente-coach/plugin`, creano la cartella "il mio coach" sul Desktop da `istanza-modello/` e il launcher. Questo pacchetto copia anche il calendario del Percorso AI per Talent in `memoria/percorso.md`; rimuovi quel file se non è pertinente. A mano: copia `istanza-modello/` in una nuova cartella, compila `cliente` e `creata` in `coach.json`, apri Claude Code lì e lancia `/coach`.
+Gli installer in `pacchetto/` fanno tutto: copiano il plugin in `~/.agente-coach/plugin`, creano la cartella "il mio coach" sul Desktop da `istanza-modello/`, il launcher e il comando `/coach` in `~/.claude/commands/coach.md` (riconosciuto dalla riga `agente-coach-alias`; un `coach.md` senza quella riga non viene toccato). Questo pacchetto copia anche il calendario del Percorso AI per Talent in `memoria/percorso.md`; rimuovi quel file se non è pertinente. Il calendario porta una riga `Versione calendario: AAAA-MM-GG`: quando la aggiorni, l'installer sostituisce i calendari più vecchi e salva quello del cliente in `memoria/percorso-precedente.md`. A mano: copia `istanza-modello/` in una nuova cartella, compila `cliente` e `creata` in `coach.json`, apri Claude Code lì e lancia `/coach`.
 
 ## Test
 
