@@ -54,6 +54,30 @@ chmod +x "$PLUGIN_DEST/coach/hooks/session-start.sh"
 VERSIONE=$(grep -o '"version": *"[^"]*"' "$PLUGIN_DEST/coach/.claude-plugin/plugin.json" | head -1 | grep -o '[0-9][0-9.]*')
 echo "Plugin $VERSIONE copiato in $PLUGIN_DEST"
 
+# 2b. Comando /coach per Claude Code, anche dall'app desktop: alias in ~/.claude/commands
+CMD_DIR="$HOME/.claude/commands"
+CMD_FILE="$CMD_DIR/coach.md"
+mkdir -p "$CMD_DIR"
+if [ -f "$CMD_FILE" ] && ! grep -q "agente-coach-alias" "$CMD_FILE"; then
+  echo "Esiste già un comando /coach in $CMD_FILE che non è di questo installer: non lo sostituisco."
+else
+  cat > "$CMD_FILE" <<'ALIAS'
+---
+description: Avvia l'agente coach (versione installata in ~/.agente-coach)
+argument-hint: "[intake|checkin|sessione|audit|processo|automazione|requisiti|revisione|lezione|eval|memoria|condividi|aiuto] [testo]"
+---
+<!-- agente-coach-alias: file scritto dall'installer, si riscrive a ogni installazione -->
+
+Questo comando è un alias del comando coach del plugin installato in `__PLUGIN__`.
+
+Leggi il file `__PLUGIN__/commands/coach.md` e segui le sue istruzioni come se fossi stato invocato da lì. Ovunque compaia `${CLAUDE_PLUGIN_ROOT}`, usa il percorso assoluto `__PLUGIN__`.
+
+Argomenti ricevuti da questo comando: $ARGUMENTS
+ALIAS
+  sed -i '' "s|__PLUGIN__|$PLUGIN_DEST/coach|g" "$CMD_FILE"
+  echo "Comando /coach installato in $CMD_FILE"
+fi
+
 # 3. Istanza personale: creata solo se non esiste già
 if [ -f "$INSTANZA/coach.json" ]; then
   echo "La tua cartella \"il mio coach\" esiste già: memoria lasciata com'è."
@@ -65,11 +89,25 @@ else
   sed "s/\"cliente\": \"\"/\"cliente\": \"$NOME_ESC\"/; s/\"creata\": \"\"/\"creata\": \"$(date +%Y-%m-%d)\"/" "$INSTANZA/coach.json" > "$INSTANZA/coach.json.tmp" && mv "$INSTANZA/coach.json.tmp" "$INSTANZA/coach.json"
   echo "Creata la cartella \"il mio coach\" sulla Scrivania."
 fi
-# Il percorso formativo: copiato in memoria solo se non c'è già (le correzioni del cliente restano)
-if [ -f "$PKG/percorso-ai-talent.md" ] && [ ! -f "$INSTANZA/memoria/percorso.md" ]; then
+# Il percorso formativo: copiato in memoria se manca; sostituito solo da un calendario con versione più recente,
+# salvando quello del cliente in memoria/percorso-precedente.md (le sue correzioni non si perdono)
+versione_calendario() { grep -m1 -oE 'Versione calendario: [0-9-]+' "$1" 2>/dev/null | grep -oE '[0-9-]+$' || true; }
+PERCORSO_SRC="$PKG/percorso-ai-talent.md"
+PERCORSO_DST="$INSTANZA/memoria/percorso.md"
+if [ -f "$PERCORSO_SRC" ]; then
   mkdir -p "$INSTANZA/memoria"
-  cp "$PKG/percorso-ai-talent.md" "$INSTANZA/memoria/percorso.md"
-  echo "Aggiunto il calendario del percorso in memoria/percorso.md."
+  if [ ! -f "$PERCORSO_DST" ]; then
+    cp "$PERCORSO_SRC" "$PERCORSO_DST"
+    echo "Aggiunto il calendario del percorso in memoria/percorso.md."
+  else
+    CAL_NUOVA=$(versione_calendario "$PERCORSO_SRC")
+    CAL_ATTUALE=$(versione_calendario "$PERCORSO_DST")
+    if [ -n "$CAL_NUOVA" ] && [[ "$CAL_NUOVA" > "$CAL_ATTUALE" ]]; then
+      cp "$PERCORSO_DST" "$INSTANZA/memoria/percorso-precedente.md"
+      cp "$PERCORSO_SRC" "$PERCORSO_DST"
+      echo "Calendario del percorso aggiornato (versione $CAL_NUOVA). Quello che avevi è in memoria/percorso-precedente.md."
+    fi
+  fi
 fi
 
 # 4. Avvio con doppio clic dalla Scrivania

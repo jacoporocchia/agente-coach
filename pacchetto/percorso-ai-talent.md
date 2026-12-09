@@ -1,6 +1,8 @@
 # Percorso AI per Talent
 
-Questo file descrive il percorso formativo in cui stai usando il coach. L'installer lo copia nella tua memoria; puoi correggerlo come gli altri file. Per il coach vale come contesto: la consegna della settimana è un impegno aperto, da verificare al check-in.
+Versione calendario: 2026-12-09
+
+Questo file descrive il percorso formativo in cui stai usando il coach. L'installer lo copia nella tua memoria; puoi correggerlo come gli altri file. Quando arriva un calendario con una versione più recente, l'installer lo sostituisce e salva quello che avevi in `percorso-precedente.md`. Per il coach vale come contesto: la consegna della settimana è un impegno aperto, da verificare al check-in.
 
 Lezioni il lunedì, due ore. Dopo ogni lezione c'è un lavoro di 30-60 minuti sul proprio lavoro reale.
 
